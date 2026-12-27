@@ -1,0 +1,180 @@
+{
+  "embed_model": "gemini-embedding-001",
+  "chosen_threshold": 0.712,
+  "in_scope_min": 0.7321,
+  "in_scope_mean": 0.798,
+  "out_of_scope_max": 0.7161,
+  "out_of_scope_mean": 0.6348,
+  "out_of_scope_rejected": 11,
+  "out_of_scope_total": 13,
+  "detail": [
+    {
+      "query": "sisa cuti saya masih berapa ya dan lihatnya di mana",
+      "label": "in_scope",
+      "top_similarity": 0.8405,
+      "top_faq_id": 6
+    },
+    {
+      "query": "kalau mendadak ada keluarga sakit boleh langsung cuti?",
+      "label": "in_scope",
+      "top_similarity": 0.794,
+      "top_faq_id": 5
+    },
+    {
+      "query": "surat dokter untuk izin sakit dikumpulkan kapan",
+      "label": "in_scope",
+      "top_similarity": 0.7991,
+      "top_faq_id": 4
+    },
+    {
+      "query": "email kantor saya tidak bisa dibuka",
+      "label": "in_scope",
+      "top_similarity": 0.7626,
+      "top_faq_id": 9
+    },
+    {
+      "query": "seberapa sering harus ganti password",
+      "label": "in_scope",
+      "top_similarity": 0.8006,
+      "top_faq_id": 11
+    },
+    {
+      "query": "mau kerja dari luar kantor buka sistem internal gimana",
+      "label": "in_scope",
+      "top_similarity": 0.8364,
+      "top_faq_id": 13
+    },
+    {
+      "query": "mau minta laptop baru prosedurnya apa",
+      "label": "in_scope",
+      "top_similarity": 0.8343,
+      "top_faq_id": 14
+    },
+    {
+      "query": "layar laptop saya pecah lapor ke mana",
+      "label": "in_scope",
+      "top_similarity": 0.7767,
+      "top_faq_id": 15
+    },
+    {
+      "query": "boleh pasang aplikasi sendiri di laptop kantor?",
+      "label": "in_scope",
+      "top_similarity": 0.8186,
+      "top_faq_id": 17
+    },
+    {
+      "query": "slip gaji bisa diunduh tanggal berapa",
+      "label": "in_scope",
+      "top_similarity": 0.8263,
+      "top_faq_id": 20
+    },
+    {
+      "query": "ganti nomor rekening gaji caranya bagaimana",
+      "label": "in_scope",
+      "top_similarity": 0.8179,
+      "top_faq_id": 21
+    },
+    {
+      "query": "klaim uang transport dinas gimana",
+      "label": "in_scope",
+      "top_similarity": 0.7321,
+      "top_faq_id": 23
+    },
+    {
+      "query": "boleh wfh berapa hari seminggu",
+      "label": "in_scope",
+      "top_similarity": 0.772,
+      "top_faq_id": 25
+    },
+    {
+      "query": "jam masuk kantor jam berapa",
+      "label": "in_scope",
+      "top_similarity": 0.7889,
+      "top_faq_id": 26
+    },
+    {
+      "query": "kantor pakai aplikasi chat apa",
+      "label": "in_scope",
+      "top_similarity": 0.7699,
+      "top_faq_id": 29
+    },
+    {
+      "query": "apakah kantor punya fasilitas gym?",
+      "label": "out_of_scope",
+      "top_similarity": 0.7161,
+      "top_faq_id": 22
+    },
+    {
+      "query": "kapan perusahaan ini didirikan?",
+      "label": "out_of_scope",
+      "top_similarity": 0.6399,
+      "top_faq_id": 22
+    },
+    {
+      "query": "berapa jumlah karyawan di perusahaan?",
+      "label": "out_of_scope",
+      "top_similarity": 0.709,
+      "top_faq_id": 25
+    },
+    {
+      "query": "menu makan siang kantin hari ini apa?",
+      "label": "out_of_scope",
+      "top_similarity": 0.645,
+      "top_faq_id": 6
+    },
+    {
+      "query": "di mana alamat kantor cabang Surabaya?",
+      "label": "out_of_scope",
+      "top_similarity": 0.6295,
+      "top_faq_id": 13
+    },
+    {
+      "query": "apakah boleh bawa hewan peliharaan ke kantor?",
+      "label": "out_of_scope",
+      "top_similarity": 0.713,
+      "top_faq_id": 25
+    },
+    {
+      "query": "siapa pemenang piala dunia terakhir?",
+      "label": "out_of_scope",
+      "top_similarity": 0.5502,
+      "top_faq_id": 11
+    },
+    {
+      "query": "cuaca besok hujan tidak?",
+      "label": "out_of_scope",
+      "top_similarity": 0.6163,
+      "top_faq_id": 25
+    },
+    {
+      "query": "rekomendasi film horor yang bagus",
+      "label": "out_of_scope",
+      "top_similarity": 0.5736,
+      "top_faq_id": 23
+    },
+    {
+      "query": "cara memasak rendang daging sapi",
+      "label": "out_of_scope",
+      "top_similarity": 0.6051,
+      "top_faq_id": 23
+    },
+    {
+      "query": "berapa harga saham hari ini?",
+      "label": "out_of_scope",
+      "top_similarity": 0.6328,
+      "top_faq_id": 6
+    },
+    {
+      "query": "siapa penemu lampu pijar?",
+      "label": "out_of_scope",
+      "top_similarity": 0.5767,
+      "top_faq_id": 16
+    },
+    {
+      "query": "terjemahkan kalimat ini ke bahasa Jepang",
+      "label": "out_of_scope",
+      "top_similarity": 0.6449,
+      "top_faq_id": 4
+    }
+  ]
+}

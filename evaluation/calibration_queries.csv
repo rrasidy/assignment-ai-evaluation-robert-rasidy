@@ -1,0 +1,29 @@
+query,label
+sisa cuti saya masih berapa ya dan lihatnya di mana,in_scope
+kalau mendadak ada keluarga sakit boleh langsung cuti?,in_scope
+surat dokter untuk izin sakit dikumpulkan kapan,in_scope
+email kantor saya tidak bisa dibuka,in_scope
+seberapa sering harus ganti password,in_scope
+mau kerja dari luar kantor buka sistem internal gimana,in_scope
+mau minta laptop baru prosedurnya apa,in_scope
+layar laptop saya pecah lapor ke mana,in_scope
+boleh pasang aplikasi sendiri di laptop kantor?,in_scope
+slip gaji bisa diunduh tanggal berapa,in_scope
+ganti nomor rekening gaji caranya bagaimana,in_scope
+klaim uang transport dinas gimana,in_scope
+boleh wfh berapa hari seminggu,in_scope
+jam masuk kantor jam berapa,in_scope
+kantor pakai aplikasi chat apa,in_scope
+apakah kantor punya fasilitas gym?,out_of_scope
+kapan perusahaan ini didirikan?,out_of_scope
+berapa jumlah karyawan di perusahaan?,out_of_scope
+menu makan siang kantin hari ini apa?,out_of_scope
+di mana alamat kantor cabang Surabaya?,out_of_scope
+apakah boleh bawa hewan peliharaan ke kantor?,out_of_scope
+siapa pemenang piala dunia terakhir?,out_of_scope
+cuaca besok hujan tidak?,out_of_scope
+rekomendasi film horor yang bagus,out_of_scope
+cara memasak rendang daging sapi,out_of_scope
+berapa harga saham hari ini?,out_of_scope
+siapa penemu lampu pijar?,out_of_scope
+terjemahkan kalimat ini ke bahasa Jepang,out_of_scope

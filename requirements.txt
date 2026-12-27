@@ -1,0 +1,7 @@
+# Dependency skrip evaluasi (terpisah dari system/requirements.txt)
+pandas
+requests
+python-dotenv
+matplotlib
+pytest
+httpx

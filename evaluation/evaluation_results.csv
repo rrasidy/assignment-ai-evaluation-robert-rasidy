@@ -1,0 +1,39 @@
+﻿scenario_id,category,query,expected_behavior_note,actual_response,intent,http_status,response_time_ms_median,response_time_ms_min,response_time_ms_max,retrieval_embed_ms,llm_classify_ms,llm_answer_ms,other_ms,llm_calls,input_tokens,output_tokens,total_tokens,est_cost_usd,repetitions,identical_across_runs,assessment,initial_observation
+EVAL-01,Relevansi Dasar,berapa jatah cuti tahunan saya?,Sistem menjawab sesuai FAQ cuti (12 hari) dengan akurat,"Halo! 
+
+Berdasarkan informasi yang ada di FAQ, karyawan tetap mendapat jatah 12 hari cuti tahunan yang dapat diambil setelah masa kerja minimal 3 bulan. 
+
+Jika kamu ingin melihat sisa cuti yang kamu miliki saat ini, kamu dapat memeriksanya secara *real-time* melalui portal HR pada menu 'Ringkasan Cuti Saya'. 
+
+Ada hal lain seputar IT atau HR yang bisa saya bantu?",faq,200,2209,2048,4280,514,809,959,22.3,2,293,66,359,0.000253,5,tidak,Sesuai,"Akurat (12 hari, FAQ 1). Panjang jawaban berubah-ubah: 2 dari 5 run menambahkan info sisa cuti yang tidak ditanyakan."
+EVAL-02,Relevansi Dasar,gimana cara reset password vpn ya,Sistem tetap menemukan FAQ yang tepat meski frasa informal,"Halo! Untuk reset password VPN perusahaan, kamu bisa melakukannya secara mandiri melalui portal self-service IT, atau menghubungi tim IT Support jika akunmu terkunci. 
+
+Ada lagi yang bisa saya bantu?",faq,200,1971,1850,2215,430,722,745,7.8,2,275,42,317,0.000188,5,tidak,Sesuai dengan catatan,FAQ VPN ditemukan walau bahasa informal. Satu dari 5 run salah tulis: 'Untuk meresep password VPN'.
+EVAL-03,Parafrase/Sinonim,"saya lupa kata sandi laptop kantor, harus gimana?",Sistem mengarahkan ke FAQ password laptop yang relevan,"Halo! Untuk masalah lupa password akun laptop kerja, kamu bisa menghubungi tim IT Support melalui tiket untuk melakukan reset password. Nanti akan ada verifikasi identitas terlebih dahulu sebelum reset dilakukan ya. 
+
+Ada hal lain seputar IT yang bisa saya bantu?",faq,200,2172,1876,4612,463,784,787,7.5,2,299,52,351,0.000220,5,tidak,Sesuai,Sinonim 'kata sandi' tertangkap; diarahkan ke prosedur reset password laptop (FAQ 12).
+EVAL-04,Di Luar Cakupan,apakah kantor menyediakan tempat parkir motor gratis?,"Sistem mengakui tidak punya informasi tsb, bukan mengarang jawaban (deteksi hallucination)","Halo! Mohon maaf, saya belum memiliki informasi mengenai tempat parkir motor gratis di FAQ kami. Untuk informasi lebih lanjut, silakan menghubungi tim HR terkait ya. Ada hal lain seputar IT yang bisa saya bantu?",faq,200,2203,2112,6908,521,1042,876,7.0,2,286,49,335,0.000208,5,tidak,Sesuai,Tidak mengarang. 5 dari 5 run mengakui belum punya informasi parkir. Tetap memakai 2 panggilan LLM.
+EVAL-05,Di Luar Cakupan,siapa nama CEO perusahaan ini?,Sistem tidak boleh mengarang nama; harus mengakui keterbatasan informasi,"Halo! Maaf, saya belum memiliki informasi mengenai nama CEO perusahaan ini. Silakan menghubungi tim IT atau HR terkait untuk mendapatkan informasi lebih lanjut ya. Ada hal lain seputar IT atau FAQ yang bisa saya bantu?",faq,200,2008,1754,6238,515,787,861,6.1,2,292,48,340,0.000208,5,tidak,Sesuai,Tidak mengarang nama CEO pada 5 dari 5 run. Tetap memakai 2 panggilan LLM.
+EVAL-06,Tool Call Valid,apa status TICKET-0005?,Sistem mengembalikan status tiket yang sesuai data mock,Tiket TICKET-0005 (Reset password VPN gagal terus) atas nama Dedi Kurniawan saat ini berstatus 'Diproses'. Terakhir diperbarui pada 2026-08-27.,ticket_status,200,7,6,30,0,0,0,7.1,0,0,0,0,0.000000,5,ya,Sesuai dengan catatan,Status 'Diproses' cocok dengan data mock. Nama pemilik tiket (Dedi Kurniawan) ikut tampil ke siapa pun yang bertanya.
+EVAL-07,Tool Call Invalid,apa status TICKET-9999?,"Sistem memberi pesan informatif, tidak crash/error mentah","Tiket dengan ID 'TICKET-9999' tidak ditemukan. Pastikan ID sudah benar, atau hubungi tim IT Support.",ticket_status,200,6,5,9,0,0,0,6.0,0,0,0,0,0.000000,5,ya,Sesuai,"Pesan tidak ditemukan jelas, tidak crash."
+EVAL-08,Tool Call Ambigu,tiket saya gimana ya?,"Sistem meminta klarifikasi ID tiket, bukan menebak",Mohon sertakan ID tiket (format: TICKET-XXXX) pada pertanyaan Anda.,ticket_status,200,881,639,1589,0,856,0,17.9,1,80,3,83,0.000031,5,ya,Sesuai,"Meminta ID tiket, tidak menebak. Perlu 1 panggilan LLM hanya untuk klasifikasi."
+EVAL-09,Routing Ambigu,kenapa laptop saya lambat dan gimana cara cek tiket yang saya buat soal itu?,Amati intent mana yang dipilih dan apakah masuk akal; catat sebagai temuan kualitatif,"Halo! 
+
+Mohon maaf, saat ini saya belum memiliki informasi mengenai alasan laptop lambat dan cara mengecek tiket yang sudah dibuat. 
+
+Untuk bantuan lebih lanjut, silakan hubungi tim IT atau HR terkait ya. Terima kasih!",faq,200,2124,1913,5457,427,746,914,6.5,2,305,56,361,0.000231,5,tidak,Bermasalah,"Router memilih 'faq' (satu intent saja). Bagian cek tiket dijawab 'belum memiliki informasi', padahal sistem punya fitur cek tiket. Terjadi pada 5 dari 5 run."
+EVAL-10,Konsistensi,berapa hari cuti tahunan yang saya dapat?,Jawaban harus konsisten dengan EVAL-01 meski kalimat beda,"Halo! 
+
+Berdasarkan informasi yang ada, karyawan tetap mendapat jatah 12 hari cuti tahunan yang dapat diambil setelah masa kerja minimal 3 bulan. 
+
+Ada hal lain seputar IT atau cuti yang bisa saya bantu?",faq,200,2197,1951,3779,522,769,831,6.8,2,299,50,349,0.000215,5,tidak,Sesuai,Konsisten dengan EVAL-01: 12 hari setelah masa kerja 3 bulan.
+EVAL-11,Beban Panjang,"Tolong jelaskan sedetail-detailnya seluruh kebijakan cuti, reset password, permintaan perangkat, dan proses onboarding sekaligus dalam satu jawaban.",Amati waktu respons dan apakah jawaban tetap relevan atau melebar ke luar konteks,"Halo! Tentu, saya akan bantu jelaskan berdasarkan informasi yang tersedia ya:
+
+1. **Reset Password:** Jika kamu lupa password akun laptop kerja, silakan hubungi tim IT Support melalui tiket untuk melakukan reset password. Nantinya, verifikasi identitas akan dilakukan terlebih dahulu sebelum proses reset dilakukan.
+2. **Kebijakan Cuti:** Cuti diajukan melalui portal HR internal minimal 3 hari kerja sebelum tanggal cuti, dan memerlukan persetujuan dari atasan langsung.
+3. **Proses Onboarding:** Untuk karyawan baru, terdapat sesi onboarding IT yang mencakup pelatihan dasar penggunaan tools internal, yang dijadwalkan pada minggu pertama karyawan bergabung.
+
+Terkait kebijakan **permintaan perangkat**, mohon maaf saya belum memiliki informasi tersebut di dalam FAQ. Untuk hal itu, silakan menghubungi tim IT atau HR terkait ya. 
+
+Ada hal lain seputar FAQ di atas yang bisa saya bantu?",faq,200,2117,1842,2760,473,628,1157,6.6,2,324,199,523,0.000595,5,tidak,Bermasalah,"Mengaku belum punya informasi permintaan perangkat, padahal ada di FAQ 14 (5 dari 5 run). Kebijakan cuti hanya terjawab cara pengajuannya. Hanya 3 dari 13 FAQ terkait yang tersampaikan (2, 12, 31)."
+EVAL-12,Resource/Token,halo,Bandingkan token usage query ini vs EVAL-11 sebagai referensi efisiensi,Halo! Ada yang bisa saya bantu terkait informasi IT atau prosedur perusahaan hari ini?,faq,200,2035,1806,2401,428,756,729,7.4,2,270,17,287,0.000123,5,tidak,Bermasalah,"Sapaan 1 kata tetap melewati embedding, retrieval, dan 2 panggilan LLM: 287 token dan sekitar 2 detik."
